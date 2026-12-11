@@ -52,11 +52,14 @@ differences, all listed at the top of the script:
 When a real difference is meant to stay, add it to the script's rules with a comment saying why —
 never leave it reported.
 
-**CSS is not compared.** The tutorials' markup relies on classes both sites define:
-`docs/stylesheets/unsemantic-grid.css` is the same complete file on both, and `extra.css` here
-carries the utilities the synced pages use (`.text-center`, `.w-25`, `.w-50`) plus the selectors
-shared with openvidu.io's sheet (footer, product tags, tabbed content, lightbox, newsletter form).
-A class openvidu.io adds to a synced page needs its rule here too.
+**The look is openvidu.io's, copied.** `docs/stylesheets/colors.css`, `extra.css` and
+`unsemantic-grid.css` are verbatim copies of openvidu.io's (`docs/stylesheets/`), and
+`sync-check.py` compares them byte for byte: change them there, then copy them here. This site's
+own rules (the header title, the announce band, the about page's feature cards) live in
+`docs/stylesheets/tutorials.css`, loaded last. The fonts block in `overrides/main.html` is
+openvidu.io's too. What stays different on purpose: this site uses openvidu.io's neutral
+root-page skin on every page, not the OpenVidu Platform skin (cyan header, Platform wordmark)
+its tutorial copies get under `/docs/`, because these pages are LiveKit-first.
 
 ## Publishing
 

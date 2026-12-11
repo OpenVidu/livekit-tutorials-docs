@@ -1,0 +1,72 @@
+/* This site's own rules, loaded after the three sheets copied verbatim from openvidu.io
+   (colors.css, extra.css, unsemantic-grid.css; tools/sync-check.py compares them byte for
+   byte). Anything openvidu.io's sheets already style belongs there, not here: this file only
+   carries what exists on this site alone. */
+
+/* The header title is this site's name ("LiveKit Tutorials"), where openvidu.io leaves the
+   first topic empty beside its wordmark; extra.css already sets it in the display face. The
+   globe mark is square, so it takes a little more room than openvidu.io's 1.7rem wordmark. */
+.md-header__button.md-logo > img {
+  height: 1.9rem !important;
+}
+
+[dir="ltr"] .md-header__title {
+  margin-left: 0.6rem;
+}
+
+/* About page: feature cards in the style of openvidu.io's home features (its home.css,
+   which this site does not load): borderless surface tiles, a flex header with a big icon
+   beside the name, three columns where the width allows. */
+
+.feature-cards .grid.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.feature-cards .grid.cards > ul > li {
+  border-color: transparent !important;
+  margin: 0.5rem !important;
+  padding: 0.9rem !important;
+}
+
+.feature-cards .grid.cards > ul > li:hover,
+.feature-cards .grid.cards > ul > li:focus-within {
+  border-color: var(--ov-accent) !important;
+  box-shadow: none !important;
+}
+
+.feature-cards .grid.cards > ul > li > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.4em;
+}
+
+.feature-cards .grid.cards > ul > li .feature-icon {
+  font-size: 3em;
+  flex-shrink: 0;
+}
+
+.feature-cards .grid.cards > ul > li .feature-name {
+  font-family: var(--ov-display-font);
+  font-size: 1.25em;
+  margin-left: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* The two brand wordmarks in the first card's header: wide glyphs, sized to read at the
+   height of the names beside them. */
+.md-typeset .livekit-icon {
+  --md-icon-size: 4.8em;
+  height: auto;
+  flex-shrink: 0;
+}
+
+img.mediasoup-icon {
+  max-width: 4.8rem !important;
+  margin-left: 12px;
+}
+
+[data-md-color-scheme="default"] img.mediasoup-icon {
+  filter: brightness(0.5) saturate(2.5);
+}

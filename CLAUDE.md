@@ -68,6 +68,9 @@ unique `description` (100–160 chars). Checked by `tools/sync-check.py --frontm
   files, compared byte for byte by `sync-check.py`: edit them there, then copy them here.
   The first feeds the `llmstxt` plugin each page's own title and description — a page
   listed in the llmstxt sections without both **fails the build**.
+- `docs/stylesheets/colors.css`, `extra.css` and `unsemantic-grid.css` are verbatim copies
+  of openvidu.io's too (its look), checked the same way; this site's own rules go in
+  `docs/stylesheets/tutorials.css`.
 - Pins live in four places — `Dockerfile` and the `pip install` line of `publish-web.yaml`,
   `validate-web.yaml` and `check-external-links.yaml` — and **must match openvidu.io's**
   (mkdocs 1.6.1, material 9.8.0, pymdown-extensions 12.3, pygments 2.21.0, glightbox 0.5.3,
