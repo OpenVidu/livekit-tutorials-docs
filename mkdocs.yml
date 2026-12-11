@@ -245,7 +245,10 @@ extra:
       - reject
       - manage
 
+# The first three are openvidu.io's sheets, copied verbatim (tools/sync-check.py compares them
+# byte for byte); tutorials.css holds the rules that exist on this site alone.
 extra_css:
   - stylesheets/colors.css
   - stylesheets/extra.css
   - stylesheets/unsemantic-grid.css
+  - stylesheets/tutorials.css
