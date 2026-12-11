@@ -5,8 +5,9 @@ Both sites document the same tutorial code for different audiences: this one is
 LiveKit-first, openvidu.io is OpenVidu-first. Everything else should match. This
 script normalizes away the differences that are intentional (listed in
 DELIBERATE below) and prints whatever is left, so a drift between the two repos
-shows up as a diff instead of going unnoticed. The build hooks this site copies
-from openvidu.io (HOOK_COPIES) are compared byte for byte instead.
+shows up as a diff instead of going unnoticed. The build hooks and stylesheets
+this site copies from openvidu.io (VERBATIM_COPIES) are compared byte for byte
+instead.
 
     tools/sync-check.py [--openvidu-io PATH] [--context N]
 
@@ -69,11 +70,16 @@ for _f in ["dotnet", "go", "java", "node", "php", "python", "ruby", "rust", "tab
 for _f in ["configure-urls", "testing-other-devices", "webhook-local-server", "run-openvidu-locally"]:
     PAIRS.append((f"shared/tutorials/{_f}.md",) * 2)
 
-# Build hooks copied verbatim from openvidu.io's publish-tool/: edited there, then copied here.
-HOOK_COPIES = [
+# Files copied verbatim from openvidu.io: edited there, then copied here. First the build hooks
+# from its publish-tool/, then the stylesheets that carry its look (this site's own rules live in
+# docs/stylesheets/tutorials.css, which is not compared).
+VERBATIM_COPIES = [
     ("hooks/llmstxt_entries_hook.py", "publish-tool/llmstxt_entries_hook.py"),
     ("hooks/pygments_fence_title_hook.py", "publish-tool/pygments_fence_title_hook.py"),
     ("hooks/llmstxt_preprocess.py", "publish-tool/llmstxt_preprocess.py"),
+    ("docs/stylesheets/colors.css", "docs/stylesheets/colors.css"),
+    ("docs/stylesheets/extra.css", "docs/stylesheets/extra.css"),
+    ("docs/stylesheets/unsemantic-grid.css", "docs/stylesheets/unsemantic-grid.css"),
 ]
 
 # Pages whose step 1 differs by design (see note 4): skip that region.
@@ -278,7 +284,7 @@ def main() -> int:
         return 2
 
     divergent = 0
-    for lk_rel, ov_rel in HOOK_COPIES:
+    for lk_rel, ov_rel in VERBATIM_COPIES:
         lk_file, ov_file = here / lk_rel, args.openvidu_io / ov_rel
         for f in (lk_file, ov_file):
             if not f.is_file():
@@ -321,10 +327,10 @@ def main() -> int:
 
     if divergent:
         print(f"{divergent} unexplained difference(s) across {len(PAIRS)} tutorial file pairs "
-              f"and {len(HOOK_COPIES)} hook copies.")
+              f"and {len(VERBATIM_COPIES)} verbatim copies.")
         print("Either sync the two repos, or record the difference in DELIBERATE.")
         return 1
-    print(f"In sync: {len(PAIRS)} tutorial file pairs and {len(HOOK_COPIES)} hook copies, "
+    print(f"In sync: {len(PAIRS)} tutorial file pairs and {len(VERBATIM_COPIES)} verbatim copies, "
           "no unexplained differences.")
     return 0
 
