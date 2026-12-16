@@ -233,17 +233,16 @@ extra:
       link: https://www.youtube.com/@openvidu
   consent:
     title: Cookie consent
+    # Opt-in, as on openvidu.io: nothing is pre-ticked, "Accept" and "Reject" are equal
+    # buttons, and analytics is the only option (overrides/partials/consent.html).
     description: >
-      This website uses cookies to ensure you get the best experience on our website.
+      With your permission, we use <strong>Google Analytics</strong> (by Google) to count
+      visits and see which pages are useful, so we can improve the site. It is off until you
+      choose. You can change your choice at any time with "Change cookie settings" at the
+      bottom of every page.
       <a href="/conditions/cookie-policy/" target="_blank">See cookie policy</a>
     cookies:
-      analytics:
-        name: Google Analytics
-        checked: true
-    actions:
-      - accept
-      - reject
-      - manage
+      analytics: Google Analytics
 
 # The first three are openvidu.io's sheets, copied verbatim (tools/sync-check.py compares them
 # byte for byte); tutorials.css holds the rules that exist on this site alone.
