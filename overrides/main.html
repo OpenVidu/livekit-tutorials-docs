@@ -85,3 +85,28 @@
 {{ super() }}
 
 {% endblock %}
+
+{% block analytics %}
+
+{#- The cookie banner offered a "GitHub" option, pre-ticked like "Google Analytics", until both
+    were replaced by the opt-in banner of partials/consent.html. A choice saved from that banner
+    either holds a key the banner no longer offers (github) or was given on pre-ticked boxes, so
+    it is not valid consent; and github: true would still make Material's header widget fetch
+    the repository's stars from api.github.com, which the cookie policy says never happens.
+    Drop such a choice before Material reads it (its analytics check runs right below, in
+    super()), so the banner asks again and nothing optional loads meanwhile. A choice saved from
+    the new banner only ever holds the keys it offers, and is kept. -#}
+{% if config.extra.consent %}
+<script>
+  (function () {
+    var offered = {{ config.extra.consent.cookies | list | tojson }}
+    var saved = __md_get("__consent")
+    if (saved && Object.keys(saved).some(function (key) { return offered.indexOf(key) < 0 }))
+      localStorage.removeItem(__md_scope.pathname + ".__consent")
+  })()
+</script>
+{% endif %}
+
+{{ super() }}
+
+{% endblock %}
