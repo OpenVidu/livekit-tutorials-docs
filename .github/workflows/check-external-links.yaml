@@ -31,7 +31,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install safe-chain
-        uses: OpenVidu/actions/install-safe-chain@008d2af430b7d6de880dc88fac5400adf2cbd9e3 # v1.0.30
+        uses: OpenVidu/actions/install-safe-chain@1c24a66b446d908382f0b2f87c6c53c25040f869 # v1.0.31
 
       - name: Install dependencies
         run: pip install mkdocs==1.6.1 mkdocs-material==9.8.0 pymdown-extensions==12.3 pygments==2.21.0 mkdocs-glightbox==0.5.3 mkdocs-llmstxt==0.5.1
